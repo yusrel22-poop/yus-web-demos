@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Before &amp; after: fixing a website for mobile | Demo by Yus</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"DM Sans",system-ui,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.55}
+.wrap{width:min(1180px,100% - 2rem);margin-inline:auto}
+header{padding:2.5rem 0 1.5rem;text-align:center}
+.pill{display:inline-block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;background:#1e293b;color:#5eead4;padding:.35rem .8rem;border-radius:999px}
+h1{font-size:clamp(1.8rem,4.5vw,2.8rem);margin:.8rem 0 .5rem;color:#fff}
+header p{color:#94a3b8;max-width:40rem;margin:0 auto}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;margin:1.8rem 0}
+.controls button{font:inherit;font-weight:500;background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:.55rem 1rem;border-radius:999px;cursor:pointer}
+.controls button[aria-pressed="true"]{background:#5eead4;color:#0f172a;border-color:#5eead4}
+.view-switch{display:none}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+.pane{display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.label{font-weight:700;display:flex;align-items:center;gap:.5rem}
+.label .dot{width:10px;height:10px;border-radius:50%}
+.before .dot{background:#f87171}.after .dot{background:#34d399}
+.device{background:#1e293b;border:1px solid #334155;border-radius:28px;padding:14px;max-width:100%;transition:width .35s}
+.device iframe{display:block;width:100%;height:640px;border:0;border-radius:16px;background:#fff}
+.device.phone{width:375px}.device.tablet{width:560px}.device.laptop{width:100%}
+.open-link{font-size:.85rem;color:#5eead4}
+.fixes{margin:3rem auto 4rem;background:#1e293b;border-radius:20px;padding:2rem;max-width:880px}
+.fixes h2{margin:0 0 1rem;color:#fff;font-size:1.4rem}
+.fixes ol{margin:0;padding-left:1.2rem;display:grid;gap:.6rem}
+.fixes b{color:#5eead4}
+footer{text-align:center;color:#64748b;font-size:.85rem;padding:0 0 2rem}
+@media (max-width:820px){
+  .stage{grid-template-columns:1fr}
+  .size-btns{display:none}
+  .view-switch{display:flex}
+  .pane.hide{display:none}
+  .device{width:100%!important;max-width:390px}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <span class="pill">Layout fix demo</span>
+  <h1>Same website, before and after the mobile fix</h1>
+  <p>Kinetic Care is a fictional physio clinic. The left page was built for desktop only. The right page has the same design and content, rebuilt to work on any screen.</p>
+</header>
+<main class="wrap">
+  <div class="controls size-btns" role="group" aria-label="Screen size">
+    <button data-size="phone" aria-pressed="true">Phone 375px</button>
+    <button data-size="tablet" aria-pressed="false">Tablet 560px</button>
+  </div>
+  <div class="controls view-switch" role="group" aria-label="Which version">
+    <button data-view="before" aria-pressed="true">Before</button>
+    <button data-view="after" aria-pressed="false">After</button>
+  </div>
+  <div class="stage">
+    <div class="pane before">
+      <div class="label"><span class="dot"></span>Before</div>
+      <div class="device phone"><iframe src="before/" title="Before: broken on mobile" loading="lazy"></iframe></div>
+      <a class="open-link" href="before/" target="_blank" rel="noopener">Open full page</a>
+    </div>
+    <div class="pane after">
+      <div class="label"><span class="dot"></span>After</div>
+      <div class="device phone"><iframe src="after/" title="After: responsive" loading="lazy"></iframe></div>
+      <a class="open-link" href="after/" target="_blank" rel="noopener">Open full page</a>
+    </div>
+  </div>
+  <section class="fixes">
+    <h2>What was fixed</h2>
+    <ol>
+      <li><b>Viewport tag added</b> so phones show the page at its real size instead of zooming out.</li>
+      <li><b>Fixed 1100px widths replaced</b> with fluid containers, so nothing spills off the screen.</li>
+      <li><b>Absolute positioning removed</b> from the header and hero. Flexbox and grid now place the logo, menu and price card, so they no longer overlap.</li>
+      <li><b>Floated cards rebuilt with CSS grid</b>, so they stack on phones and the text is never cut off by a fixed height.</li>
+      <li><b>Price table turned into cards on phones</b>, so no sideways scrolling.</li>
+      <li><b>Form made touch friendly</b>: 16px text so iPhones don't zoom, and buttons at least 48px tall.</li>
+      <li><b>Text sizes scale with the screen</b> using clamp(), so the headline fits on small phones.</li>
+    </ol>
+  </section>
+</main>
+<footer>Portfolio demo by Yus. HTML and CSS written by hand.</footer>
+<script>
+const devices=document.querySelectorAll('.device');
+document.querySelectorAll('[data-size]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-size]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  devices.forEach(d=>{d.className='device '+b.dataset.size});
+}));
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  document.querySelector('.pane.before').classList.toggle('hide',b.dataset.view!=='before');
+  document.querySelector('.pane.after').classList.toggle('hide',b.dataset.view!=='after');
+}));
+if(matchMedia('(max-width:820px)').matches)document.querySelector('.pane.after').classList.add('hide');
+</script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember &amp; Oat Coffee House | Demo landing page</title>
+<meta name="description" content="Demo landing page for a fictional coffee house, built in hand-written HTML, CSS and JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-bar">Portfolio demo: Ember &amp; Oat is a fictional business. Design and code by Yus.</div>
+
+<header class="nav" id="top">
+  <div class="container nav-inner">
+    <a href="#top" class="logo" aria-label="Ember and Oat home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#3b2a20"/><path d="M16 7c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z" fill="#e8a25c"/></svg>
+      <span>Ember &amp; Oat</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav-links" class="nav-links">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+      <a href="#visit" class="btn btn-small">Reserve a table</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text reveal">
+        <p class="eyebrow">Small-batch roastery &amp; kitchen</p>
+        <h1>Slow coffee for <em>busy</em> mornings.</h1>
+        <p class="lead">We roast our beans every Monday, bake every morning, and keep the wifi fast. Come for a flat white, stay for the cardamom bun.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn">See the menu</a>
+          <a href="#visit" class="btn btn-ghost">Opening hours</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>4.9</strong><span>average rating</span></li>
+          <li><strong>12</strong><span>single origins a year</span></li>
+          <li><strong>7am</strong><span>doors open daily</span></li>
+        </ul>
+      </div>
+      <div class="hero-art reveal" aria-hidden="true">
+        <div class="cup">
+          <div class="steam"><i></i><i></i><i></i></div>
+          <div class="cup-body"><div class="latte-art"></div></div>
+          <div class="cup-handle"></div>
+          <div class="saucer"></div>
+        </div>
+        <div class="tag tag-1">Fresh roast <b>Mon</b></div>
+        <div class="tag tag-2">Oat milk <b>free</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Why people come back</p>
+        <h2>Everything made in the room you sit in.</h2>
+      </div>
+      <div class="features">
+        <article class="feature reveal">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3c4 3 6 6 6 9a6 6 0 0 1-12 0c0-3 2-6 6-9z"/></svg></div>
+          <h3>Roasted in house</h3>
+          <p>Light and medium roasts, done in small batches so every bag you take home is less than a week old.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 14h16v2a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM7 14V9a5 5 0 0 1 10 0v5"/></svg></div>
+          <h3>Baked every morning</h3>
+          <p>Buns, sourdough toast and a rotating cake. When the tray is empty, it's empty until tomorrow.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M12 20h.01"/></svg></div>
+          <h3>Made for working</h3>
+          <p>Plugs at every table, a quiet corner upstairs and no time limit on weekdays before noon.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="section section-tint">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">The menu</p>
+        <h2>Short list, done properly.</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Menu categories">
+        <button role="tab" aria-selected="true" aria-controls="tab-coffee" id="t-coffee" class="tab active">Coffee</button>
+        <button role="tab" aria-selected="false" aria-controls="tab-tea" id="t-tea" class="tab" tabindex="-1">Not coffee</button>
+        <button role="tab" aria-selected="false" aria-controls="tab-food" id="t-food" class="tab" tabindex="-1">Food</button>
+      </div>
+      <div class="menu-panels">
+        <ul id="tab-coffee" role="tabpanel" aria-labelledby="t-coffee" class="menu-list">
+          <li><div><h4>Espresso</h4><p>Our house blend, chocolate and red fruit</p></div><span>$2.80</span></li>
+          <li><div><h4>Flat white</h4><p>Double shot, silky milk, small cup</p></div><span>$3.90</span></li>
+          <li><div><h4>Filter of the week</h4><p>Ask what's on the bar today</p></div><span>$4.20</span></li>
+          <li><div><h4>Iced palm sugar latte</h4><p>Espresso, milk, slow-cooked palm sugar</p></div><span>$4.50</span></li>
+          <li><div><h4>Cold brew tonic</h4><p>18-hour cold brew over tonic and orange</p></div><span>$4.80</span></li>
+        </ul>
+        <ul id="tab-tea" role="tabpanel" aria-labelledby="t-tea" class="menu-list" hidden>
+          <li><div><h4>Hojicha latte</h4><p>Roasted green tea, warm and nutty</p></div><span>$4.00</span></li>
+          <li><div><h4>Chai, made from scratch</h4><p>Black tea, ginger, cardamom, clove</p></div><span>$4.20</span></li>
+          <li><div><h4>Hot chocolate</h4><p>70% dark chocolate, a pinch of salt</p></div><span>$3.80</span></li>
+          <li><div><h4>Lemongrass iced tea</h4><p>Lightly sweet, brewed daily</p></div><span>$3.20</span></li>
+        </ul>
+        <ul id="tab-food" role="tabpanel" aria-labelledby="t-food" class="menu-list" hidden>
+          <li><div><h4>Cardamom bun</h4><p>The one everyone orders</p></div><span>$3.50</span></li>
+          <li><div><h4>Sourdough &amp; butter</h4><p>Two thick slices, cultured butter, sea salt</p></div><span>$4.00</span></li>
+          <li><div><h4>Egg &amp; chili toast</h4><p>Soft scrambled eggs, chili oil, scallion</p></div><span>$7.50</span></li>
+          <li><div><h4>Granola bowl</h4><p>House granola, yogurt, seasonal fruit</p></div><span>$6.80</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Sample reviews</p>
+        <h2>What regulars say.</h2>
+      </div>
+      <div class="reviews">
+        <figure class="review reveal">
+          <blockquote>"The only place where I finish my work and my coffee at the same time."</blockquote>
+          <figcaption><span class="avatar">A</span> Ana, freelance designer</figcaption>
+        </figure>
+        <figure class="review reveal">
+          <blockquote>"Cardamom bun at 7am is the reason I get out of bed on Mondays."</blockquote>
+          <figcaption><span class="avatar">R</span> Rizal, nurse</figcaption>
+        </figure>
+        <figure class="review reveal">
+          <blockquote>"Staff actually explain the filter coffee without being snobby about it."</blockquote>
+          <figcaption><span class="avatar">M</span> Mei, student</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="section section-dark">
+    <div class="container visit-grid">
+      <div class="reveal">
+        <p class="eyebrow">Come by</p>
+        <h2>Open every day.</h2>
+        <table class="hours">
+          <tr><th>Mon to Fri</th><td>7:00 to 20:00</td></tr>
+          <tr><th>Saturday</th><td>8:00 to 21:00</td></tr>
+          <tr><th>Sunday</th><td>8:00 to 17:00</td></tr>
+        </table>
+        <p class="status" id="open-status" aria-live="polite"></p>
+        <p class="address">12 Example Street, Harbour District<br>(fictional address)</p>
+      </div>
+      <form class="reserve reveal" id="reserve-form" novalidate>
+        <h3>Reserve a table</h3>
+        <label>Name<input type="text" name="name" required autocomplete="name"></label>
+        <div class="row">
+          <label>Date<input type="date" name="date" required></label>
+          <label>Guests
+            <select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select>
+          </label>
+        </div>
+        <button class="btn btn-full" type="submit">Request table</button>
+        <p class="form-note" id="reserve-note" aria-live="polite">Demo form: nothing is sent.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>&copy; <span id="year"></span> Ember &amp; Oat (fictional). Portfolio demo by Yus.</p>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

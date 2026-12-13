@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFTER: Kinetic Care Physio (responsive)</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-bar">Portfolio demo: Kinetic Care is a fictional clinic.</div>
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#">Kinetic<b>Care</b> Physio</a>
+    <nav class="menu">
+      <a href="#services">Services</a><a href="#team">Our team</a><a href="#prices">Prices</a><a href="#contact">Contact</a><a class="cta" href="#contact">Book a visit</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <h1>Move without pain again</h1>
+      <p>Sports injuries, back pain and recovery after surgery. One-to-one sessions with licensed physiotherapists, six days a week.</p>
+      <a class="cta big" href="#contact">Book your first visit</a>
+    </div>
+    <div class="hero-card">
+      <strong>First visit</strong>
+      <span>60 min assessment and plan</span>
+      <em>$35</em>
+    </div>
+  </div>
+</section>
+<section id="services" class="services wrap">
+  <h2>What we treat</h2>
+  <div class="cards">
+    <div class="card"><h3>Back &amp; neck pain</h3><p>Hands-on treatment and an exercise plan you can do at home in 15 minutes a day.</p></div>
+    <div class="card"><h3>Sports injuries</h3><p>Sprains, runner's knee, shoulder problems. We get you back to training safely.</p></div>
+    <div class="card"><h3>After surgery</h3><p>Guided rehab after knee, hip or shoulder surgery, step by step with your doctor's plan.</p></div>
+  </div>
+</section>
+<section id="prices" class="prices wrap">
+  <h2>Prices</h2>
+  <table>
+    <thead><tr><th>Session</th><th>Length</th><th>Price</th><th>Includes</th></tr></thead>
+    <tbody>
+      <tr><td>First assessment</td><td>60 min</td><td>$35</td><td>Exam, treatment, home plan</td></tr>
+      <tr><td>Follow-up</td><td>45 min</td><td>$28</td><td>Treatment and progress check</td></tr>
+      <tr><td>Package of 5</td><td>5 x 45 min</td><td>$125</td><td>Save $15, valid 3 months</td></tr>
+    </tbody>
+  </table>
+</section>
+<section id="contact" class="contact wrap">
+  <div class="contact-text">
+    <h2>Book a visit</h2>
+    <p>Leave your number and we'll call you back within one working day.</p>
+  </div>
+  <form class="contact-form" onsubmit="event.preventDefault();this.querySelector('small').textContent='Demo form, nothing was sent.'">
+    <input type="text" placeholder="Your name" required>
+    <input type="tel" placeholder="Phone number" required>
+    <button type="submit">Call me back</button>
+    <small></small>
+  </form>
+</section>
+<footer class="footer"><div class="wrap">&copy; Kinetic Care Physio (fictional). Layout demo by Yus.</div></footer>
+</body></html>

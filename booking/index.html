@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a cut | Sharp &amp; Co. Barbers (demo with Supabase)</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-bar">Portfolio demo: Sharp &amp; Co. is a fictional barbershop. Bookings are saved to a real Supabase database. Please don't enter real personal details.</div>
+<main class="layout">
+  <aside class="side">
+    <div class="brand"><span class="mark">S&amp;C</span> Sharp &amp; Co. Barbers</div>
+    <h1>Book your chair in under a minute.</h1>
+    <p class="muted">Pick a service, a day and a free time. Taken times are greyed out live from the database, so two people can never book the same slot.</p>
+    <ul class="how">
+      <li><b>Supabase table</b> stores each booking</li>
+      <li><b>Row level security</b>: the public key can add a booking but can't read, edit or delete anyone's data</li>
+      <li><b>Database rules</b> check the phone number, date range and opening hours, and block double bookings</li>
+    </ul>
+  </aside>
+
+  <form id="booking" class="card" novalidate>
+    <fieldset>
+      <legend>1. Service</legend>
+      <div class="services">
+        <label class="choice"><input type="radio" name="service" value="Haircut" checked><span><b>Haircut</b><small>30 min · $18</small></span></label>
+        <label class="choice"><input type="radio" name="service" value="Haircut + beard"><span><b>Haircut + beard</b><small>45 min · $26</small></span></label>
+        <label class="choice"><input type="radio" name="service" value="Beard trim"><span><b>Beard trim</b><small>20 min · $12</small></span></label>
+        <label class="choice"><input type="radio" name="service" value="Kids cut"><span><b>Kids cut</b><small>25 min · $14</small></span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Day and time</legend>
+      <label class="field">Date<input type="date" id="date" name="date" required></label>
+      <div class="slots" id="slots" role="radiogroup" aria-label="Time slots"></div>
+      <p class="hint" id="slot-hint">Choose a date to see free times.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Your details</legend>
+      <div class="two">
+        <label class="field">Name<input type="text" name="name" required minlength="2" maxlength="80" autocomplete="name" placeholder="e.g. Test User"></label>
+        <label class="field">Phone<input type="tel" name="phone" required pattern="[0-9+() \-]{6,20}" autocomplete="tel" placeholder="e.g. 0812 0000 0000"></label>
+      </div>
+      <label class="field">Notes (optional)<textarea name="notes" maxlength="300" rows="2" placeholder="Anything the barber should know"></textarea></label>
+    </fieldset>
+
+    <button type="submit" id="submit" class="btn">Confirm booking</button>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+  </form>
+</main>
+<footer class="foot">HTML, CSS, JavaScript and Supabase. Portfolio demo by Yus.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

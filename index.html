@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web demos by Yus | HTML, CSS, JavaScript, Supabase</title>
+<meta name="description" content="Portfolio demos by Yus: a business landing page, a mobile layout fix and a booking form connected to Supabase.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:#f6f7f9;color:#14171f;line-height:1.6}
+.wrap{width:min(1040px,100% - 2rem);margin-inline:auto}
+header{padding:4rem 0 2.5rem}
+.tag{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0f766e}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:.6rem 0 .8rem}
+header p{color:#5b6270;max-width:38rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;padding-bottom:4rem}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(20,23,31,.35)}
+.thumb{height:150px;display:grid;place-items:center;font-weight:700;font-size:1.3rem}
+.t1{background:linear-gradient(135deg,#f3e1cc,#e3b27c);color:#3b2a20;font-family:Georgia,serif}
+.t2{background:linear-gradient(120deg,#0e5a8a,#14a38b);color:#fff}
+.t3{background:#111;color:#d4a24c}
+.body{padding:1.3rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.body h2{font-size:1.15rem}
+.body p{color:#5b6270;font-size:.95rem;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chips span{font-size:.75rem;background:#f1f5f9;border-radius:999px;padding:.2rem .6rem;color:#334155}
+.go{font-weight:700;color:#0f766e;font-size:.92rem}
+footer{color:#8a909c;font-size:.85rem;padding:0 0 2.5rem}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <span class="tag">Portfolio demos</span>
+  <h1>Web demos by Yus</h1>
+  <p>Three sample projects, hand-written in HTML, CSS and JavaScript. The businesses are fictional, the code is real.</p>
+</header>
+<main class="wrap grid">
+  <a class="card" href="cafe/">
+    <div class="thumb t1">Ember &amp; Oat</div>
+    <div class="body">
+      <h2>Business landing page</h2>
+      <p>A coffee house website with a mobile menu, menu tabs, live open/closed status and a reservation form.</p>
+      <div class="chips"><span>Responsive</span><span>Accessible tabs</span><span>Vanilla JS</span></div>
+      <span class="go">View demo &rarr;</span>
+    </div>
+  </a>
+  <a class="card" href="layout-fix/">
+    <div class="thumb t2">Before / After</div>
+    <div class="body">
+      <h2>Mobile layout fix</h2>
+      <p>A clinic page that breaks on phones, next to the same page rebuilt to fit every screen, with a list of what was fixed.</p>
+      <div class="chips"><span>Flexbox &amp; grid</span><span>Mobile first</span><span>CSS only</span></div>
+      <span class="go">Compare &rarr;</span>
+    </div>
+  </a>
+  <a class="card" href="booking/">
+    <div class="thumb t3">Sharp &amp; Co.</div>
+    <div class="body">
+      <h2>Booking form + Supabase</h2>
+      <p>A barbershop booking form that saves to a Supabase database, shows taken times live and blocks double bookings.</p>
+      <div class="chips"><span>Supabase</span><span>Row level security</span><span>Postgres rules</span></div>
+      <span class="go">Try it &rarr;</span>
+    </div>
+  </a>
+</main>
+<footer class="wrap">Made by Yus, web developer and Information Systems student in Indonesia.</footer>
+</body>
+</html>
