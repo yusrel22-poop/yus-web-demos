@@ -1,7 +1,8 @@
 import { pct } from '../format.js'
 
-export default function KpiCard({ label, value, change, hint }) {
-  const up = change >= 0
+// lowerIsBetter: for numbers like refund rate, a drop is shown in green
+export default function KpiCard({ label, value, change, hint, lowerIsBetter = false }) {
+  const up = lowerIsBetter ? change <= 0 : change >= 0
   return (
     <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-800 dark:bg-stone-900">
       <p className="text-sm font-medium text-stone-500 dark:text-stone-400">{label}</p>

@@ -80,7 +80,7 @@ export default function App() {
         { label: 'Revenue', value: money(a.revenue), change: change(a.revenue, b.revenue) },
         { label: 'Orders', value: a.orders, change: change(a.orders, b.orders) },
         { label: 'Average order', value: money(a.aov), change: change(a.aov, b.aov) },
-        { label: 'Refund rate', value: `${a.refundRate.toFixed(1)}%`, change: -change(a.refundRate, b.refundRate) },
+        { label: 'Refund rate', value: `${a.refundRate.toFixed(1)}%`, change: change(a.refundRate, b.refundRate), lowerIsBetter: true },
       ],
     }
   }, [orders, range, now])
